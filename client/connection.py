@@ -12,14 +12,19 @@ def start_connection(server_ip, server_port):
             server_info = (server_ip, server_port)
             client_socket.connect(server_info)
             print(f"Connected to server on port {server_port}")
-            username, token = ""
+            username = ""
+            token = ""
             go_on = "yes"
             request_string = menu(username, token)
-            send_requests(request_string)
+            token = send_requests(request_string, client_socket)
+            print(f"token: {token}")
 
             while "stop" != go_on:
                 request_string = menu(username, token)
-                send_requests(request_string)
+                answer = send_requests(request_string, client_socket)
+
+                if answer != None:
+                    token = answer
 
     except Exception as e:
         raise e

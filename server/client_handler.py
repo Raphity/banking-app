@@ -17,17 +17,19 @@ def handle_client(client_cocket, lock, data_path, server_instance):
 
         match request_type:
             case "Register":
-                username, password = request_content.split("####")
+                username, password = request_content.split("$")
                 session_token = create_account(
                     username, password, lock, data_path, server_instance
                 )
-                client_cocket.sendv(session_token).encode("utf-8")
+                encoded_string = session_token.encode("utf-8")
+                client_cocket.send(encoded_string)
             case "Login":
-                username, password = request_content.split("####")
+                username, password = request_content.split("$")
                 session_token = login(
                     username, password, lock, data_path, server_instance
                 )
-                client_cocket.sendv(session_token).encode("utf-8")
+                encoded_string = session_token.encode("utf-8")
+                client_cocket.send(encoded_string)
             case "Logout":
                 username, token = request_content.split(":")
                 with lock:

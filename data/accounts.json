@@ -1,10 +1,56 @@
 {
-  "users": [
-    {
-      "username": "bob"
-    },
-    {
-      "hash": "theargon2hash+salt"
-    }
-  ]
+    "users": [
+        {
+            "username": "bob",
+            "hash": "theargon2hash+salt"
+        },
+        {
+            "username": "alice",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$ySDGDSS+ldxLMiHOUfa36A$TU5BpRWrMZx5Cpy9OkkfGIF+TpXBcw+gXxPwuET3uGE"
+        },
+        {
+            "username": "jean",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$/TBdmQZA1mWs6Fu+MtS1vg$Y2Ulla2fxnHXEbCNG5AcOBZyPE5TkFxyPJwham5FNmE"
+        },
+        {
+            "username": "test",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$mqYnpjn5AIVWSo7cSuD3Hg$Sjzrqo2u8Jq+8Qv1JZphuKZ/YONBTJ3WA4jOZP7QDws"
+        },
+        {
+            "username": "jean2",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$nTYDafwzDJH3neBAPjE41w$yKZn+GmM7GDqBB88kmJELIY63bCAWiuAGeDHXQtXYjQ"
+        },
+        {
+            "username": "lecon",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$pPBvzjjQ53StwcjIs9+OHQ$CHfJUgYH/mP/xkGj6WggX5zm8LJyuh4rScFCptjUYlU"
+        },
+        {
+            "username": "thegoat",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$PcDpsONLZyEXHBtWwI+a2A$HyZQetMKTiUgTFZhPepZhwaU+dz96+wuCoRleRDoc8g"
+        },
+        {
+            "username": "francois",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$znBNjFP2BHxFpPdsFRSDjg$HnQY4SSp/OHqv7YjGuaGR/0vgpbr+C0EmRnBgTQwXU4"
+        },
+        {
+            "username": "user1",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$w2VDd7WD0brkQMoyPrRc5g$lXykGXBB6NBhExfcQPAbxpexcC/IyF1ffpI5Si0OEoA"
+        },
+        {
+            "username": "newuser",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$IUs2llh1Mfk1w17bB386lA$cCjEfKL6yQwMEahPXsjgizLBkRV1dvFeJuJKyfpJmd8"
+        },
+        {
+            "username": "user23",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$/c4Rezjq+8k4SR+uyR709Q$Ud+sxp3X/TJzOeaIkh8oK1jgf2IGbdlvArO8hb4+/W8"
+        },
+        {
+            "username": "user111",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$X+luePrF9Zfg0hMamPG0vQ$LJAkeEV+yThLUoFsDqlDN0si05lb99BtylbwLQj7+uc"
+        },
+        {
+            "username": "user112",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$uw8p+Dj7F8pOogAcK/DCfg$R3XU0xRSmIkDG8xCp+GXff8iveR7lEePmWI2FInKYmQ"
+        }
+    ]
 }

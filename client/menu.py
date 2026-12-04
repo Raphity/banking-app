@@ -18,13 +18,12 @@ def menu(username, token):
         case "Register":
             username = str(input("Enter your username: "))
             password = str(input("Enter your password: "))
-            return f"{choice}#{username}####{password}"
+            return f"{choice}#{username}${password}"
         case "Login":
             username = str(input("Enter your username: "))
             password = str(input("Enter your password: "))
-            return f"{choice}#{username}####{password}"
+            return f"{choice}#{username}${password}"
         case "Logout":
-            username = str(input("Enter your username: "))
-            return f"{choice}#{username}:{token}"
+            return f"{choice}#{token}"
         case _:
             print(f"Unknown option: {choice}")

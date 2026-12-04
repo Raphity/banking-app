@@ -6,6 +6,7 @@ from authentication import create_session
 
 
 def login(username, password, lock, data_path, server_instance):
+
     password_hasher = PasswordHasher()
     argon2_hash = ""
 
@@ -48,6 +49,7 @@ def create_account(username, password, lock, data_path, server_instance):
 
         for user in users["users"]:
             if user["username"] == username:
+                print(f"user {username} exists")
                 return 1
 
         users["users"].append(credentials)
@@ -55,5 +57,4 @@ def create_account(username, password, lock, data_path, server_instance):
         json.dump(users, account_file, indent=4)
         account_file.truncate()
         session_token = create_session(username, server_instance)
-
     return session_token

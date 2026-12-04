@@ -14,5 +14,5 @@ def create_session(username, server_instance):
 
 
 def logout(username, token, server_instance):
-    if server_instance.active_connections[username].value() == token:
+    if server_instance.active_connections[username] == token:
         server_instance.active_connections.pop(username)

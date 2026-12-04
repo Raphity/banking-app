@@ -1,5 +1,11 @@
 "Handles login and registration interactions with the server."
 
 
-def send_requests(request_string):
-    pass
+def send_requests(request_string, client_socket):
+    encoded_string = request_string.encode("utf-8")
+    client_socket.send(encoded_string)
+    request_type = request_string.split("#")[0]
+
+    if request_type == "Register" or request_type == "Login":
+        token = client_socket.recv(1024).decode("utf-8")
+        return token
