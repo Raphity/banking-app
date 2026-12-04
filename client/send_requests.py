@@ -8,4 +8,10 @@ def send_requests(request_string, client_socket):
 
     if request_type == "Register" or request_type == "Login":
         token = client_socket.recv(1024).decode("utf-8")
+        username, token_value = token.split(":")
+
+        if username == "panic":
+            print(token_value)
+            return None
+
         return token

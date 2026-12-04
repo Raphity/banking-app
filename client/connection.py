@@ -17,7 +17,6 @@ def start_connection(server_ip, server_port):
             go_on = "yes"
             request_string = menu(username, token)
             token = send_requests(request_string, client_socket)
-            print(f"token: {token}")
 
             while "stop" != go_on:
                 request_string = menu(username, token)

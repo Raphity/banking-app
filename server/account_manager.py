@@ -22,12 +22,12 @@ def login(username, password, lock, data_path, server_instance):
                 break
 
     if not argon2_hash:
-        return 1
+        return f"panic:user {username} does not exists"
 
-    password_match = password_hasher.verify(argon2_hash, password)
-
-    if not password_match:
-        return 1
+    try:
+        password_hasher.verify(argon2_hash, password)
+    except Exception as e:
+        return "panic:wrong password"
 
     with lock:
         session_token = create_session(username, server_instance)
@@ -49,12 +49,12 @@ def create_account(username, password, lock, data_path, server_instance):
 
         for user in users["users"]:
             if user["username"] == username:
-                print(f"user {username} exists")
-                return 1
+                return f"panic:username {username} is taken"
 
         users["users"].append(credentials)
         account_file.seek(0)
         json.dump(users, account_file, indent=4)
         account_file.truncate()
         session_token = create_session(username, server_instance)
+
     return session_token
