@@ -2,6 +2,7 @@
 
 from socket import socket, AF_INET, SOCK_STREAM
 from menu import menu
+from send_requests import send_requests
 
 
 def start_connection(server_ip, server_port):
@@ -11,7 +12,14 @@ def start_connection(server_ip, server_port):
             server_info = (server_ip, server_port)
             client_socket.connect(server_info)
             print(f"Connected to server on port {server_port}")
-            menu()
+            username, token = ""
+            go_on = "yes"
+            request_string = menu(username, token)
+            send_requests(request_string)
+
+            while "stop" != go_on:
+                request_string = menu(username, token)
+                send_requests(request_string)
 
     except Exception as e:
         raise e
