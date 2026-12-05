@@ -14,16 +14,30 @@ def start_connection(server_ip, server_port):
             print(f"Connected to server on port {server_port}")
             username = ""
             token = ""
-            go_on = "yes"
-            request_string = menu(username, token)
-            token = send_requests(request_string, client_socket)
+            go_on = "yes#yes"
 
             while "stop" != go_on:
                 request_string = menu(username, token)
-                answer = send_requests(request_string, client_socket)
+                action, content = request_string.split("#")
 
-                if answer != None:
-                    token = answer
+                if "panic" == action:
+                    print(content)
+                elif "stop" == action:
+                    print(content)
+                    go_on = "stop"
+                else:
+                    server_reply = send_requests(request_string, client_socket)
+                    result, message = request_string.split("#")
+
+                    if server_reply is not None and action in ("Login", "Register"):
+                        token = server_reply
+
+                    if action == "Logout":
+                        token = ""
+                        print(server_reply)
+
+                    if result == "panic":
+                        print(message)
 
     except Exception as e:
         raise e

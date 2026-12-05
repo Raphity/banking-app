@@ -51,6 +51,42 @@
         {
             "username": "user112",
             "hash": "$argon2id$v=19$m=65536,t=3,p=4$uw8p+Dj7F8pOogAcK/DCfg$R3XU0xRSmIkDG8xCp+GXff8iveR7lEePmWI2FInKYmQ"
+        },
+        {
+            "username": "fqes",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$oyu768Shn/KT8txXwWtPyQ$em4AP7/5gfu02mErjqTm9nzyhW9QZbo8UvqyZYZB1pE"
+        },
+        {
+            "username": "newuser2",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$1RcGi87HA4w00JFB4ZhJ9A$H+SLF39Vfcudb7/hKTGAPu6EP25TnwAVRUVBcZHy/SI"
+        },
+        {
+            "username": "user31411",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$J7V4kyCUelnFF5OerixAug$DaUNNOmPXG3F/zIctz6DwQpKJtoWHzdPSnBprs50xFQ"
+        },
+        {
+            "username": "fqdn",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$Vs1GdD50lKX8FS9GMtvz2A$5TLb5r0FTXCHhiLQ6vSeiCepDnVis8yj5Gg8/hl1acU"
+        },
+        {
+            "username": "user666",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$pN0RVZFytzIoizZHBDbWXg$TEIbAhfaL2QyG0ij0OJTjOgJLlkWlXgwV7/RuTkviJ4"
+        },
+        {
+            "username": "alain",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$UZZ8ukhspZy/R9V9tCjIOg$6lUh9Cms4k3fO2qLw90CSJ1qHHoG9HHeO9CVgg+QOks"
+        },
+        {
+            "username": "steve",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$kaSRsrzAg6mVebgMV5v/4A$PhHX+M6WIxKpjyPiSckbFBqY7TQcCUc5XV6mSieUGc4"
+        },
+        {
+            "username": "new",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$HtKZbdxAgZ+Xs3K8s57z1g$fhnrjuAhZqI3XSRbLXBu0TPuepSqMo17/5E0ZmFdfOI"
+        },
+        {
+            "username": "Alice",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$YjQLhpXTFWqoajFrRQkTCg$bQ2wuNnR4Avroum0iSBUrNvcsQuA2/flwSaPSRnydiU"
         }
     ]
 }

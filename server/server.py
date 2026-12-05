@@ -36,6 +36,12 @@ def start_server(ip_address, port, max_connections, data_path):
                 )
                 client_thread.start()
 
+    except ConnectionResetError:
+        print("Client disconnected")
+
+    except OSError as e:
+        print(f"Socket error: {e}")
+
     except Exception as e:
         print("Server crashed!")
         raise e

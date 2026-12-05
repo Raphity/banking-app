@@ -15,3 +15,6 @@ def send_requests(request_string, client_socket):
             return None
 
         return token
+
+    if request_type == "Logout":
+        return client_socket.recv(1024).decode("utf-8")
