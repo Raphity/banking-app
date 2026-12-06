@@ -35,16 +35,7 @@ def login(username, password, lock, data_path, server_instance):
     return session_token
 
 
-def validate_string(target_string):
-    if target_string.__contains__("$") or len(target_string) >= 45:
-        return False
-    return True
-
-
 def create_account(username, password, lock, data_path, server_instance):
-
-    if not validate_string(username) or not validate_string(password):
-        return "panic:usrename or password cannot exeed 44 characters or contain $"
 
     password_hasher = PasswordHasher()
     argon2_hash = password_hasher.hash(password)

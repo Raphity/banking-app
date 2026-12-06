@@ -45,7 +45,7 @@ def menu(username, token):
             if token == "":
                 return "panic#Not loged in"
 
-            return f"{choice}#{token}"
+            return f"{choice}#{token}$"
         case "Stop":
             return "stop#program stopped by user"
         case _:

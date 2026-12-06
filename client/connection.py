@@ -32,7 +32,7 @@ def start_connection(server_ip, server_port):
                     if server_reply is not None and action in ("Login", "Register"):
                         token = server_reply
 
-                    if action == "Logout":
+                    if action == "Logout" and server_reply is not None:
                         token = ""
                         print(server_reply)
 

@@ -17,4 +17,11 @@ def send_requests(request_string, client_socket):
         return token
 
     if request_type == "Logout":
-        return client_socket.recv(1024).decode("utf-8")
+        server_reply = client_socket.recv(1024).decode("utf-8")
+        status, message = server_reply.split(":")
+
+        if status == "panic":
+            print(message)
+            return None
+
+        return server_reply

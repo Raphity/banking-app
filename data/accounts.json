@@ -87,6 +87,42 @@
         {
             "username": "Alice",
             "hash": "$argon2id$v=19$m=65536,t=3,p=4$YjQLhpXTFWqoajFrRQkTCg$bQ2wuNnR4Avroum0iSBUrNvcsQuA2/flwSaPSRnydiU"
+        },
+        {
+            "username": "alainlecon",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$n5njilFw37IMdZjJ8sbn1Q$gWAV8S64UxfB1yWcmzpOBpa87QxYnDUaoKuOtWH8fR0"
+        },
+        {
+            "username": "newuser1",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$BpxWHZJvL+pjEdB8awt1ew$ek07n5EW5Omiphig90ayN1GPem7V9vKLN+extz8G/kk"
+        },
+        {
+            "username": "alice1",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$z3pXylghsGiRYrf35+M1Ug$Mi2A2cZ06XvNQ37E9sVh+B96ycYNCWp9CkH5yWG/8rc"
+        },
+        {
+            "username": "feq",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$5jYumrqf4yloVQkOzWXM/A$zQTRcU+4NBL2LKWv11xweLVjJrPI5PGU1DMwy/zAXQo"
+        },
+        {
+            "username": "leboss",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$0oPyUx/8+kUpUzcI4sxGww$klInmG/v14woDH80PHbSQBz5PySWXeVkWFFgi2/Peeg"
+        },
+        {
+            "username": "bob1",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$h5pccodZw0m7cxxT2gsuxQ$NlQveMcHU4yQwK3TEqUkPWTfWNs94nROdhP1lJLgrrQ"
+        },
+        {
+            "username": "cestmoi1",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$WQG4lRBSJChLXdSKjRLvNw$MYI3Hhd4cRpZjxAGfieUcutPY6Ld5Wgg+gHJL1OGHcs"
+        },
+        {
+            "username": "bob2",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$zA3tUpzS8QgKS7C7h9PXWA$0IR6HjCGhs8jNvLDBFQDaeN+KSUQaWzMTYqWnybQYXs"
+        },
+        {
+            "username": "bob8732",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$lSstjNcHFMdhDitL/oJ53w$Hp4JfxR72BcY6/OAWNM5jphbKB5V0aXoMgz5kYZcedo"
         }
     ]
 }

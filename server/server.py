@@ -26,15 +26,16 @@ def start_server(ip_address, port, max_connections, data_path):
             current_connections = 0
             lock = threading.Lock()
 
-            while current_connections < server_instance.max_connections:
-                client_socket, _ = server_socket.accept()
-                current_connections += 1
-                client_thread = Thread(
-                    target=handle_client,
-                    args=(client_socket, lock, data_path, server_instance),
-                    daemon=True,
-                )
-                client_thread.start()
+            while True:
+                if current_connections <= server_instance.max_connections:
+                    client_socket, _ = server_socket.accept()
+                    current_connections += 1
+                    client_thread = Thread(
+                        target=handle_client,
+                        args=(client_socket, lock, data_path, server_instance),
+                        daemon=True,
+                    )
+                    client_thread.start()
 
     except ConnectionResetError:
         print("Client disconnected")
