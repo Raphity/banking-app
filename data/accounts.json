@@ -123,6 +123,22 @@
         {
             "username": "bob8732",
             "hash": "$argon2id$v=19$m=65536,t=3,p=4$lSstjNcHFMdhDitL/oJ53w$Hp4JfxR72BcY6/OAWNM5jphbKB5V0aXoMgz5kYZcedo"
+        },
+        {
+            "username": "",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$k6TkFoo1BShpWoCwaTArGQ$jJoSgpjJgwyVwNbEF7rSSeLQ6qqiDo3SuOjYupm6fHs"
+        },
+        {
+            "username": "legoat12",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$aOsatfJ5HdTnSsJpK9qqpg$m7t0uMkbPEAYsh9YbvURYfBBCSfT3v0m81Und5ICBXQ"
+        },
+        {
+            "username": "lol123",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$EP6zpapB7FzVU/e5ibN6Mg$nsA9yDyI5PrdwVZxwqXcIDx8sxzpewxTwIwCQ+acv3s"
+        },
+        {
+            "username": "lool",
+            "hash": "$argon2id$v=19$m=65536,t=3,p=4$uFLlS9eSeRJ7cQishs4YXg$ni8gPtdsNV1VCADaMintU5EDaPjYWKouvVoF9TF9vlk"
         }
     ]
 }
