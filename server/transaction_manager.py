@@ -9,7 +9,7 @@ def deposit(token, lock, server_instance, amount):
         return "panic:request rejected"
 
     username = token.split(":")[0]
-    amount = int(amount)
+    amount = float(amount)
 
     try:
         amount = Decimal(str(amount).replace(",", "."))
@@ -32,6 +32,10 @@ def deposit(token, lock, server_instance, amount):
                 if user["username"] == username:
                     user["balance"] = str(Decimal(str(user["balance"])) + amount)
                     break
+            else:
+                bank_data["users"].append(
+                    {"username": username, "balance": str(amount)}
+                )
 
             bank_file.seek(0)
             json.dump(bank_data, bank_file, indent=4)

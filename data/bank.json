@@ -3,6 +3,22 @@
         {
             "username": "username",
             "balance": "1000"
+        },
+        {
+            "username": "lecon",
+            "balance": "25700.0"
+        },
+        {
+            "username": "raphity",
+            "balance": "200.0"
+        },
+        {
+            "username": "Maximus",
+            "balance": "10.0"
+        },
+        {
+            "username": "tux",
+            "balance": "7.123213987321094E+19"
         }
     ]
 }
