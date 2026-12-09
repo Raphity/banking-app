@@ -32,6 +32,7 @@ def login(username, password, lock, data_path, server_instance, client_socket):
 
     with lock:
         session_token = create_session(username, server_instance)
+        server_instance.connected_clients[client_socket] = 0
 
     return session_token
 
