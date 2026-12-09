@@ -3,6 +3,7 @@
 from account_manager import create_account, login
 from authentication import logout
 from transaction_manager import deposit
+import time
 
 
 def validate_request(request):
@@ -11,8 +12,29 @@ def validate_request(request):
     return True
 
 
+def mitigate_brute_force(server_instance, connection_attempt, client_socket):
+    if 3 <= connection_attempt <= 7:
+        time.sleep(5)
+    elif 7 < connection_attempt <= 15:
+        time.sleep(10)
+    elif 15 < connection_attempt <= 19:
+        time.sleep(20)
+    elif 20 <= connection_attempt:
+        disconnect_message = "panic:too many connection attempt"
+        client_socket.send(disconnect_message.encode("utf-8"))
+        server_instance.remove_client(client_socket)
+        client_socket.close()
+        print(f"Client: {client_socket} disconnected")
+        return False
+    return True
+
+
 def handle_client(client_socket, lock, data_path, server_instance):
     while True:
+        connection_attempt = server_instance.connected_clients[client_socket]
+        if not mitigate_brute_force(server_instance, connection_attempt, client_socket):
+            return False
+
         message = client_socket.recv(1024).decode("utf-8")
 
         # If the user sends message that is empty
@@ -38,7 +60,7 @@ def handle_client(client_socket, lock, data_path, server_instance):
             case "Login":
                 username, password = request_content.split("$")
                 session_token = login(
-                    username, password, lock, data_path, server_instance
+                    username, password, lock, data_path, server_instance, client_socket
                 )
                 encoded_string = session_token.encode("utf-8")
                 client_socket.send(encoded_string)
@@ -53,7 +75,7 @@ def handle_client(client_socket, lock, data_path, server_instance):
                 request_content = request_content[:-1]
                 token, amount = request_content.split("*")
                 result_string = deposit(token, lock, server_instance, amount)
-                return client_socket.send(result_string.encode("utf-8"))
+                client_socket.send(result_string.encode("utf-8"))
             case "Withdraw":
                 pass
             case "Transfer":

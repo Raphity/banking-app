@@ -12,8 +12,14 @@ def start_server(ip_address, port, max_connections, data_path):
     start the server instance
     """
     active_connections = {}
+    connected_clients = {}
     server_instance = Server(
-        ip_address, port, max_connections, data_path, active_connections
+        ip_address,
+        port,
+        max_connections,
+        data_path,
+        active_connections,
+        connected_clients,
     )
 
     try:
@@ -29,6 +35,8 @@ def start_server(ip_address, port, max_connections, data_path):
             while True:
                 if current_connections <= server_instance.max_connections:
                     client_socket, _ = server_socket.accept()
+                    server_instance.add_client(client_socket)
+                    print(f"Connected: {client_socket}")
                     current_connections += 1
                     client_thread = Thread(
                         target=handle_client,

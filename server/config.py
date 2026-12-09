@@ -7,7 +7,13 @@ class Server:
     """
 
     def __init__(
-        self, ip_address, port, max_connections, data_path, active_connections
+        self,
+        ip_address,
+        port,
+        max_connections,
+        data_path,
+        active_connections,
+        connected_clients,
     ):
         """constructor Function"""
 
@@ -16,3 +22,10 @@ class Server:
         self.max_connections = max_connections
         self.data_path = data_path
         self.active_connections = active_connections
+        self.connected_clients = connected_clients
+
+    def add_client(self, client_socket):
+        self.connected_clients[client_socket] = 0
+
+    def remove_client(self, client_socket):
+        self.connected_clients.pop(client_socket)

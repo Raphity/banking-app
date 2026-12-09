@@ -5,7 +5,7 @@ from argon2 import PasswordHasher
 from authentication import create_session
 
 
-def login(username, password, lock, data_path, server_instance):
+def login(username, password, lock, data_path, server_instance, client_socket):
 
     password_hasher = PasswordHasher()
     argon2_hash = ""
@@ -27,6 +27,7 @@ def login(username, password, lock, data_path, server_instance):
     try:
         password_hasher.verify(argon2_hash, password)
     except Exception as e:
+        server_instance.connected_clients[client_socket] += 1
         return "panic:wrong password"
 
     with lock:

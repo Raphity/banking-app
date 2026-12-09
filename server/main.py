@@ -7,7 +7,7 @@ def main():
     """Server program entry point"""
 
     try:
-        start_server("localhost", 5000, 20, "../data/")
+        start_server("localhost", 5000, 20, "./data")
 
     except KeyboardInterrupt as e:
         print("Server shutdown")
