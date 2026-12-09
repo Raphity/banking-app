@@ -39,5 +39,8 @@ def start_connection(server_ip, server_port):
                     if result == "panic":
                         print(message)
 
+                    if action == "Deposit":
+                        print(server_reply)
+
     except Exception as e:
         raise e

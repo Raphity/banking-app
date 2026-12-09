@@ -2,6 +2,7 @@
 
 from account_manager import create_account, login
 from authentication import logout
+from transaction_manager import deposit
 
 
 def validate_request(request):
@@ -49,8 +50,13 @@ def handle_client(client_socket, lock, data_path, server_instance):
                     result_string = logout(username, token, server_instance)
                 client_socket.send(result_string.encode("utf-8"))
             case "Deposit":
-                pass
+                request_content = request_content[:-1]
+                token, amount = request_content.split("*")
+                result_string = deposit(token, lock, server_instance, amount)
+                return client_socket.send(result_string.encode("utf-8"))
             case "Withdraw":
+                pass
+            case "Transfer":
                 pass
             case _:
                 print(f"Error: Unknown request type: {request_type}")

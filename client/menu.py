@@ -20,6 +20,10 @@ def validate_password(password):
         return True
 
 
+def validate_amount(amount):
+    return bool(re.fullmatch(r"\d+(?:[.,]\d{1,2})?", amount))
+
+
 def menu(username, token):
     choices = {}
     choices["Register"] = "Create your account"
@@ -27,6 +31,7 @@ def menu(username, token):
     choices["Logout"] = "Sign out from your session"
     choices["Deposit"] = "Deposit cash"
     choices["Withdraw"] = "Withdraw cash"
+    choices["Transfer"] = "Transfer chash to another user"
 
     for choice, action in choices.items():
         print(f"{choice}: {action} \n")
@@ -69,6 +74,13 @@ illegal charcater"
             return f"{choice}#{token}$"
         case "Stop":
             return "stop#program stopped by user"
+        case "Deposit":
+            amount = str(input("Enter amount of cash: "))
+
+            if not validate_amount(amount):
+                return "panic# Enter a valid number"
+
+            return f"Deposit#{token}*{amount}$"
         case _:
             print(f"Unknown option: {choice}")
             return f"panic#wrong option {choice}"

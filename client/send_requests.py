@@ -25,3 +25,7 @@ def send_requests(request_string, client_socket):
             return None
 
         return server_reply
+
+    if request_type == "Deposit":
+        server_reply = client_socket.recv(1024).decode("utf-8")
+        return server_reply.split(":")[1]
